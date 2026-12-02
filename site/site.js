@@ -1,4 +1,4 @@
-// Bo7 homepage: booking overlay (call with James first, Learn more form second), mobile menu, hero video, lazy YouTube embeds, scroll reveals.
+// Bo7 homepage: booking overlay (Book a call with Bo7 first, Learn more form second), mobile menu, hero video, lazy YouTube embeds, scroll reveals.
 (function () {
   // (2 Dec 2026) Calls, not free trials: the main button books a free 15-minute call with James (LeadDec calendar
   // "Call with James", his hours and Google Calendar decide the slots). "Learn more" is the Glofox details form: one form

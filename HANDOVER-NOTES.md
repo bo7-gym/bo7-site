@@ -65,3 +65,14 @@ Running list of things found while rebuilding bo7.ie, to go through with Ryan at
 - Blackrock photos
 - Pricing
 - Whether Ryan's 44 s message video should go on the page (it's downloaded and encoded)
+
+## 2 Dec 2026: calls with James instead of free trials
+
+James changed the offer: new people book a free 15-minute phone call with James instead of a free trial session.
+- Every "Book" button opens the booking overlay on **Book a call**: James's LeadDec calendar "Call with James"
+  (https://link.leaddec.com/widget/bookings/bo7-call-with-james), 15-minute slots, Monday to Friday 6:30am to 5:30pm. His
+  Google Calendar blocks busy times once it's linked in his LeadDec login.
+- **Learn more** (hero button, the overlay's second tab, and the link under "It starts here") is the Glofox details form.
+- WhatsApp stays as a small link in the overlay, the "It starts here" section and the footer.
+- New short link bo7.ie/call opens the call booking. bo7.ie/free-trial and the old learn-more URLs now open it too.
+- Ads or Linktree that still say "free trial" need their wording changed on their side.

@@ -564,6 +564,16 @@ p + p { margin-top: 1em; }
 .book__lead { font-weight: 500; }
 .book__form { margin-top: .75rem; background: var(--ink-2); border-radius: 4px; overflow: hidden; }
 .book__form iframe { display: block; width: 100%; height: 32rem; border: 0; }
+.book__form--call { background: var(--paper); border: 1px solid var(--stone); }
+.book__form--call iframe { height: 40rem; }
+.book__tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin-top: 1.25rem; padding: .3rem; background: var(--paper-2); border-radius: 4px; }
+.book__tabs button {
+  min-height: 2.9rem; border: 0; border-radius: 3px; background: transparent; color: var(--ink);
+  font: inherit; font-weight: 600; font-size: .95rem; cursor: pointer;
+}
+.book__tabs button[aria-selected="true"] { background: var(--gold); color: var(--gold-ink); }
+.book__pane { margin-top: 1rem; }
+.book__hint a { color: var(--ink); font-weight: 600; }
 .has-modal { overflow: hidden; }
 
 /* Closed dialogs must stay display:none, otherwise an invisible layer sits over the page and eats wheel/clicks. */

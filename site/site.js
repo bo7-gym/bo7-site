@@ -1,35 +1,47 @@
-// Bo7 homepage: booking overlay (WhatsApp first, Glofox form second), mobile menu, hero video, lazy YouTube embeds, scroll reveals.
+// Bo7 homepage: booking overlay (call with James first, Learn more form second), mobile menu, hero video, lazy YouTube embeds, scroll reveals.
 (function () {
-  // One form for both gyms: leads land in the Killiney Glofox branch and get routed by the team.
+  // (2 Dec 2026) Calls, not free trials: the main button books a free 15-minute call with James (LeadDec calendar
+  // "Call with James", his hours and Google Calendar decide the slots). "Learn more" is the Glofox details form: one form
+  // for both gyms, leads land in the Killiney branch and the hub follows them up.
+  const CALL_URL = 'https://link.leaddec.com/widget/booking/XjYMVgPa5GledwJtbPKa';
   const LEAD_URL = 'https://app.glofox.com/portal/#/branch/6659f3a6bc0507bc710421c5/lead-register';
-  const WA_URL = 'https://wa.me/353830220376?text=' + encodeURIComponent("Hi Bo7, I'd like to book a free trial session.");
+  const WA_URL = 'https://wa.me/353830220376?text=' + encodeURIComponent("Hi Bo7, I'd like to find out more.");
   document.querySelectorAll('[data-wa]').forEach(a => a.href = WA_URL);
 
-  // Booking overlay: every "Book" link opens it; #start stays as the no-JS fallback.
+  // Booking overlay: every "Book" link opens it on the call; "Learn more" links (data-book="info") open the details form.
+  // #start stays as the no-JS fallback.
   const book = document.getElementById('book');
-  const bookFrame = document.getElementById('book-frame');
+  const frames = { call: [document.getElementById('call-frame'), CALL_URL], info: [document.getElementById('book-frame'), LEAD_URL] };
   let lastFocus = null;
-  function openBook() {
+  function showTab(tab) {
+    if (!book) return;
+    book.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+    book.querySelectorAll('.book__pane').forEach(p => { p.hidden = p.id !== 'pane-' + tab; });
+    const [frame, url] = frames[tab];
+    if (frame && frame.getAttribute('src') !== url) frame.setAttribute('src', url);
+  }
+  function openBook(tab) {
     if (!book || typeof book.showModal !== 'function') return false;
     lastFocus = document.activeElement;
-    if (bookFrame.getAttribute('src') !== LEAD_URL) bookFrame.setAttribute('src', LEAD_URL);
+    showTab(tab || 'call');
     book.showModal();
     document.documentElement.classList.add('has-modal');
     return true;
   }
   if (book) {
-    document.querySelectorAll('a[href="#start"]').forEach(a => {
-      a.addEventListener('click', e => { if (openBook()) e.preventDefault(); });
+    document.querySelectorAll('a[href="#start"], a[data-book]').forEach(a => {
+      a.addEventListener('click', e => { if (openBook(a.dataset.book)) e.preventDefault(); });
     });
+    book.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
     book.querySelector('.book__close').addEventListener('click', () => book.close());
     book.addEventListener('click', e => { if (e.target === book) book.close(); });
     book.addEventListener('close', () => {
       document.documentElement.classList.remove('has-modal');
       if (lastFocus && lastFocus.focus) lastFocus.focus();
-      if (location.hash === '#trial') history.replaceState(null, '', location.pathname + location.search);
+      if (location.hash === '#trial' || location.hash === '#call') history.replaceState(null, '', location.pathname + location.search);
     });
-    // Links like bo7.ie/free-trial (Linktree, ads) land on /#trial and open the booking straight away.
-    if (location.hash === '#trial' && openBook() && window.bo7Track) window.bo7Track('book_consultation_click', { location: 'trial_link' });
+    // Short links (bo7.ie/free-trial, bo7.ie/call from Linktree and ads) land on /#trial or /#call and open the booking.
+    if ((location.hash === '#trial' || location.hash === '#call') && openBook('call') && window.bo7Track) window.bo7Track('book_consultation_click', { location: 'trial_link' });
   }
 
   // Ryan's message: play button on the portrait opens a lightbox player.

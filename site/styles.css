@@ -420,6 +420,13 @@ p + p { margin-top: 1em; }
 }
 .location address { font-style: normal; margin-top: 1rem; font-weight: 500; }
 .location p:not(.eyebrow) { color: var(--muted); margin-top: .9rem; max-width: 30rem; }
+/* (2 Dec 2026) each gym's regular session times, from its Glofox timetable */
+.times__h { margin-top: 1.6rem; font-size: .8rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.times { margin: .6rem 0 0; max-width: 34rem; border-top: 1px solid var(--stone); }
+.times__row { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .25rem 1rem; padding: .55rem 0; border-bottom: 1px solid var(--stone); }
+.times dt { font-weight: 700; }
+.times dd { margin: 0; display: grid; gap: .15rem; font-variant-numeric: tabular-nums; }
+.location .times__note { margin-top: .6rem; font-size: .85rem; }
 .location__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.75rem; }
 .location__map { background: transparent; }
 .location__map iframe { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; border: 0; border-radius: 2px; }

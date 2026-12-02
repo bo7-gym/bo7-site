@@ -76,3 +76,10 @@ James changed the offer: new people book a free 15-minute phone call with James 
 - WhatsApp stays as a small link in the overlay, the "It starts here" section and the footer.
 - New short link bo7.ie/call opens the call booking. bo7.ie/free-trial and the old learn-more URLs now open it too.
 - Ads or Linktree that still say "free trial" need their wording changed on their side.
+
+## 2 Dec 2026: session times on the homepage
+
+Each gym's section now lists its regular weekly session times. They were copied from the Glofox timetables (weeks of 6
+and 13 Dec, identical). Every session is 50 minutes; Blackrock has no Sunday sessions. **These are hard-coded:** when a gym's
+timetable changes in Glofox, update `site/index.html` (the `times` lists under #blackrock and #killiney). The "Live
+timetable" link beside them always shows Glofox's current times.

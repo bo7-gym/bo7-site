@@ -13,7 +13,7 @@ Source platform: Squarespace 7.1. Booking/leads/memberships: Glofox (two branche
 | Location 2 | Blackrock — Blackrock Village Centre, opposite SuperValu, A94 C2N7 (new) |
 | Catchment | Killiney, Dalkey, Blackrock, Glenageary, Dún Laoghaire |
 | Phone / WhatsApp | 085 241 3999 (`tel:+353852413999`) |
-| Instagram | @bo7_gym |
+| Instagram | @bo7gym |
 | Hashtag | #bo7 |
 | iOS app | https://apps.apple.com/ie/app/bo7-new/id6504860542 |
 | Android app | https://play.google.com/store/apps/details?id=ie.zappy.fennec.bo |

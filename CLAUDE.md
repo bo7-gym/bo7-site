@@ -31,7 +31,7 @@ A static rebuild of **bo7.ie**, a semi-private personal training gym with two gy
 - Ryan's section: portrait with a play button in the lower third (keep it off his face), opens a lightbox `<dialog id="vid">` playing `ryan-720.mp4` with sound.
 - Results: six YouTube Shorts as portrait tiles (click to load), one Google rating line "4.9 from 99 Google reviews" linking to the Killiney reviews, then three verbatim Google review quotes (John, Orla, Jay). The same rating line, unlinked, sits under the hero buttons. **Numbers are hard-coded as of 8 Oct 2026.**
 - Locations: embedded keyless Google Maps (`https://www.google.com/maps?q=...&output=embed`) showing the gyms' own Business pins, with "Open in Google Maps" links.
-- Footer: Instagram icon + `@bo7_gym` (confirmed correct handle).
+- Footer: Instagram icon + `@bo7gym` (checked logged in, 3 Dec 2026: @bo7_gym no longer exists).
 
 ## Hard-won gotchas
 
